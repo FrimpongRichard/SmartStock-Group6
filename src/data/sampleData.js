@@ -184,3 +184,20 @@ export function createSampleMovements(today = new Date()) {
     { id: 1, productId: 1, productName: "Wireless Headphones", type: "in", quantity: 1, reason: "Customer return", date: daysAgo(8) },
   ];
 }
+
+// Default business settings. Saved changes are kept in localStorage.
+export const DEFAULT_SETTINGS = {
+  businessName: "My Business",
+  ownerName: "Business Owner",
+  email: "",
+  phone: "",
+  address: "",
+  businessType: "Retail shop",
+  defaultPayment: "Mobile Money",
+  lowStockAlerts: true,
+  paymentReminders: true,
+  weeklySummary: false,
+  team: [
+    { id: 1, name: "Business Owner", email: "owner@example.com", role: "Owner" },
+  ],
+};

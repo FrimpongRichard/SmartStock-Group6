@@ -44,7 +44,7 @@ const PAYMENT_ICONS = {
 };
 
 function Sales() {
-  const { products, sales, recordSale, updateSaleStatus } = useSmartStock();
+  const { products, sales, recordSale, updateSaleStatus, settings } = useSmartStock();
   const [search, setSearch] = useState("");
   const [status, setStatus] = useState("All");
   const [payment, setPayment] = useState("All");
@@ -110,7 +110,9 @@ function Sales() {
       productId: availableProducts[0]?.id ?? "",
       quantity: "1",
       customer: "",
-      payment: PAYMENT_METHODS[0],
+      payment: PAYMENT_METHODS.includes(settings.defaultPayment)
+        ? settings.defaultPayment
+        : PAYMENT_METHODS[0],
       status: "Completed",
       date: todayISO(),
     });

@@ -10,16 +10,7 @@ import Sales from "./pages/Sales";
 import Expenses from "./pages/Expenses";
 import Reports from "./pages/Reports";
 import SmartStockProvider from "./context/SmartStockProvider";
-
-function ComingSoon({ title }) {
-  return (
-    <section className="management-placeholder">
-      <span className="management-eyebrow">SMARTSTOCK MANAGEMENT</span>
-      <h1>{title}</h1>
-      <p>This section is being prepared.</p>
-    </section>
-  );
-}
+import Settings from "./pages/Settings";
 
 function App() {
   return (
@@ -42,7 +33,7 @@ function App() {
           <Route path="/sales" element={<Sales />} />
           <Route path="/expenses" element={<Expenses />} />
           <Route path="/reports" element={<Reports />} />
-          <Route path="/settings" element={<ComingSoon title="Settings" />} />
+          <Route path="/settings" element={<Settings />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

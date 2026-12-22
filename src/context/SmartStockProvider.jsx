@@ -1,12 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { SmartStockContext } from "./SmartStockContext";
 import {
   initialProducts,
   createSampleSales,
   createSampleExpenses,
   createSampleMovements,
+  DEFAULT_SETTINGS,
 } from "../data/sampleData";
 import { todayISO } from "../utils/format";
+
+const SETTINGS_KEY = "smartstock-settings";
+
+function loadSettings() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "null");
+    return { ...DEFAULT_SETTINGS, ...(saved || {}) };
+  } catch {
+    return DEFAULT_SETTINGS;
+  }
+}
 
 const nextId = (list) => list.reduce((max, item) => Math.max(max, item.id), 0) + 1;
 
@@ -17,6 +29,27 @@ function SmartStockProvider({ children }) {
   const [sales, setSales] = useState(() => createSampleSales());
   const [expenses, setExpenses] = useState(() => createSampleExpenses());
   const [movements, setMovements] = useState(() => createSampleMovements());
+  const [settings, setSettings] = useState(loadSettings);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+    } catch {
+      // Storage can be full or blocked; the settings still work for this visit.
+    }
+  }, [settings]);
+
+  const updateSettings = (changes) => {
+    setSettings((current) => ({ ...current, ...changes }));
+  };
+
+  // Puts the sample products, sales, expenses and stock history back to their starting state.
+  const resetDemoData = () => {
+    setProducts(initialProducts);
+    setSales(createSampleSales());
+    setExpenses(createSampleExpenses());
+    setMovements(createSampleMovements());
+  };
 
   const logMovement = (movement) => {
     setMovements((current) => [
@@ -156,6 +189,9 @@ function SmartStockProvider({ children }) {
     updateSaleStatus,
     addExpense,
     deleteExpense,
+    settings,
+    updateSettings,
+    resetDemoData,
   };
 
   return <SmartStockContext.Provider value={value}>{children}</SmartStockContext.Provider>;
